@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinanceFlow Pro</title>
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- MENU -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <i class="fa-solid fa-wallet"></i>
+
+                <h2>FinanceFlow</h2>
+
+            </div>
+
+            <nav>
+
+                <ul>
+
+                    <li class="active">
+                        <i class="fa-solid fa-house"></i>
+                        Dashboard
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-chart-pie"></i>
+                        Estatísticas
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-piggy-bank"></i>
+                        Reserva
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-gear"></i>
+                        Configurações
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </aside>
+
+        <!-- CONTEÚDO -->
+
+        <main class="content">
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1>Dashboard Financeiro</h1>
+
+                    <p>Controle total das suas finanças.</p>
+
+                </div>
+
+                <button id="btnNovaTransacao">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Nova Transação
+
+                </button>
+
+            </header>
+
+            <!-- CARDS -->
+
+            <section class="cards">
+
+                <!-- Saldo Total -->
+
+                <div class="card">
+
+                    <div class="icon">
+
+                        <i class="fa-solid fa-wallet"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Saldo Total</span>
+
+                        <h2 id="saldoTotal">
+
+                            R$ 0,00
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <!-- Saldo Disponível -->
+
+                <div class="card">
+
+                    <div class="icon">
+
+                        <i class="fa-solid fa-coins"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Saldo Disponível</span>
+
+                        <h2 id="saldoDisponivel">
+
+                            R$ 0,00
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <!-- Receitas -->
+
+                <div class="card receita">
+
+                    <div class="icon">
+
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Receitas</span>
+
+                        <h2 id="receitas">
+
+                            R$ 0,00
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <!-- Despesas -->
+
+                <div class="card despesa">
+
+                    <div class="icon">
+
+                        <i class="fa-solid fa-arrow-trend-down"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Despesas</span>
+
+                        <h2 id="despesas">
+
+                            R$ 0,00
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+                        <!-- RESERVA FINANCEIRA -->
+
+            <section class="reserva-container">
+
+                <div class="reserva-card">
+
+                    <div class="titulo-reserva">
+
+                        <h2>
+                            <i class="fa-solid fa-piggy-bank"></i>
+                            Reserva Financeira
+                        </h2>
+
+                    </div>
+
+                    <div class="valor-reserva">
+
+                        <h1 id="valorReserva">
+
+                            R$ 0,00
+
+                        </h1>
+
+                    </div>
+
+                    <div class="acoes-reserva">
+
+                        <button id="btnGuardar">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            Guardar Dinheiro
+
+                        </button>
+
+                        <button id="btnResgatar">
+
+                            <i class="fa-solid fa-unlock"></i>
+
+                            Resgatar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- META -->
+
+                <div class="meta-card">
+
+                    <div class="titulo-meta">
+
+                        <h2>
+
+                            <i class="fa-solid fa-bullseye"></i>
+
+                            Meta da Reserva
+
+                        </h2>
+
+                    </div>
+
+                    <h3 id="metaReserva">
+
+                        R$ 5.000,00
+
+                    </h3>
+
+                    <div class="progress">
+
+                        <div
+                            id="barraReserva"
+                            class="progress-bar">
+
+                        </div>
+
+                    </div>
+
+                    <p>
+
+                        <span id="porcentagemReserva">
+
+                            0%
+
+                        </span>
+
+                        concluído
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PESQUISA -->
+
+            <section class="pesquisa">
+
+                <input
+
+                    type="text"
+
+                    id="pesquisa"
+
+                    placeholder="Pesquisar transações..."
+
+                >
+
+                <button>
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+            </section>
+
+
+            <!-- TRANSAÇÕES -->
+
+            <section class="transacoes">
+
+                <div class="titulo-transacoes">
+
+                    <h2>
+
+                        Últimas Transações
+
+                    </h2>
+
+                </div>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Descrição</th>
+
+                            <th>Categoria</th>
+
+                            <th>Tipo</th>
+
+                            <th>Data</th>
+
+                            <th>Valor</th>
+
+                            <th>Ações</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="listaTransacoes">
+
+                        <!-- JavaScript adicionará aqui -->
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+
+            <!-- GRÁFICOS -->
+
+            <section class="graficos">
+
+                <div class="grafico-card">
+
+                    <h2>
+
+                        Receitas x Despesas
+
+                    </h2>
+
+                    <canvas id="graficoFinanceiro"></canvas>
+
+                </div>
+
+                <div class="grafico-card">
+
+                    <h2>
+
+                        Gastos por Categoria
+
+                    </h2>
+
+                    <canvas id="graficoCategorias"></canvas>
+
+                </div>
+
+            </section>
+
+                    <!-- ==========================
+             MODAL NOVA TRANSAÇÃO
+        =========================== -->
+
+        <div class="modal" id="modalTransacao">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2>Nova Transação</h2>
+
+                    <button class="fechar" id="fecharModal">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+                <form id="formTransacao">
+
+                    <div class="grupo-input">
+
+                        <label>Descrição</label>
+
+                        <input
+                            type="text"
+                            id="descricao"
+                            placeholder="Ex: Salário"
+                            required>
+
+                    </div>
+
+                    <div class="grupo-input">
+
+                        <label>Valor</label>
+
+                        <input
+                            type="number"
+                            id="valor"
+                            step="0.01"
+                            placeholder="0,00"
+                            required>
+
+                    </div>
+
+                    <div class="grupo-input">
+
+                        <label>Categoria</label>
+
+                        <select id="categoria">
+
+                            <option>Alimentação</option>
+                            <option>Transporte</option>
+                            <option>Moradia</option>
+                            <option>Lazer</option>
+                            <option>Saúde</option>
+                            <option>Educação</option>
+                            <option>Salário</option>
+                            <option>Investimentos</option>
+                            <option>Outros</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="grupo-input">
+
+                        <label>Tipo</label>
+
+                        <select id="tipo">
+
+                            <option value="receita">Receita</option>
+
+                            <option value="despesa">Despesa</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="grupo-input">
+
+                        <label>Data</label>
+
+                        <input
+                            type="date"
+                            id="data"
+                            required>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btnSalvar">
+
+                        Salvar Transação
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==========================
+             MODAL GUARDAR DINHEIRO
+        =========================== -->
+
+        <div class="modal" id="modalGuardar">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2>Guardar Dinheiro</h2>
+
+                    <button
+                        class="fechar"
+                        id="fecharGuardar">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+                <form id="formGuardar">
+
+                    <div class="grupo-input">
+
+                        <label>Valor</label>
+
+                        <input
+                            type="number"
+                            id="valorGuardar"
+                            step="0.01"
+                            placeholder="0,00"
+                            required>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btnGuardar">
+
+                        Guardar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==========================
+             MODAL RESGATAR
+        =========================== -->
+
+        <div class="modal" id="modalResgatar">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2>Resgatar Dinheiro</h2>
+
+                    <button
+                        class="fechar"
+                        id="fecharResgatar">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+                <form id="formResgatar">
+
+                    <div class="grupo-input">
+
+                        <label>Valor</label>
+
+                        <input
+                            type="number"
+                            id="valorResgatar"
+                            step="0.01"
+                            placeholder="0,00"
+                            required>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btnResgatar">
+
+                        Resgatar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+                </main>
+
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
